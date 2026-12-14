@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Lịch Sử 10 (KNTT) - Bài 4, 5, 6</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+        /* 3D Flashcard Flip Animation */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-500 selection:text-white">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-stone-200 dark:border-slate-800 shadow-xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-orange-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-amber-500/20 shrink-0">
+                    📜
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-tight">
+                            Lịch Sử 10 • Kết Nối Tri Thức
+                        </h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                            Bài 4 – Bài 6
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Văn minh Phương Đông, Phương Tây & Cách mạng Công nghiệp</p>
+                </div>
+            </div>
+
+            <!-- Global Progress & Controls -->
+            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                <div class="hidden md:flex items-center gap-2 bg-stone-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-stone-200/80 dark:border-slate-700">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Thành thạo:</span>
+                    <div class="w-24 h-2 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="global-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="global-progress-text" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+                </div>
+
+                <!-- Streak -->
+                <div title="Chuỗi trả lời đúng liên tiếp" class="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+                    <span>🔥</span>
+                    <span id="streak-badge">0</span>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button onclick="toggleSound()" id="btn-sound" title="Bật/Tắt âm thanh" class="p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    <span id="icon-sound">🔊</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" id="btn-theme" title="Chế độ Sáng/Tối" class="p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    <span id="icon-theme">🌙</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 overflow-x-auto">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-max">
+                <button onclick="switchMainTab('summary')" id="nav-summary" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-amber-600 text-white shadow-xs">
+                    <span>📖</span> Tóm Tắt Trọng Tâm
+                </button>
+                <button onclick="switchMainTab('flashcards')" id="nav-flashcards" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800">
+                    <span>🗂️</span> Thẻ Ghi Nhớ & Hỏi Đáp
+                </button>
+                <button onclick="switchMainTab('quiz')" id="nav-quiz" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800">
+                    <span>🎯</span> Luyện Trắc Nghiệm (48 Câu)
+                </button>
+                <button onclick="switchMainTab('wrongbook')" id="nav-wrongbook" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800">
+                    <span>📌</span> Sổ Tay Câu Sai
+                    <span id="wrong-count-pill" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300 font-extrabold">0</span>
+                </button>
+                <button onclick="switchMainTab('stats')" id="nav-stats" class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800">
+                    <span>📊</span> Thống Kê Điểm Số
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+        <!-- ==================== TAB 1: TÓM TẮT KIẾN THỨC CỐT LÕI ==================== -->
+        <section id="section-summary" class="space-y-5 fade-in">
+            <!-- Lesson Sub-tabs -->
+            <div class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="selectLessonSummary(4)" id="btn-lesson-4" class="lesson-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white transition">
+                        Bài 4: Văn minh Phương Đông
+                    </button>
+                    <button onclick="selectLessonSummary(5)" id="btn-lesson-5" class="lesson-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-stone-200 transition">
+                        Bài 5: Văn minh Phương Tây
+                    </button>
+                    <button onclick="selectLessonSummary(6)" id="btn-lesson-6" class="lesson-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-stone-200 transition">
+                        Bài 6: Cách mạng Công nghiệp
+                    </button>
+                    <button onclick="selectLessonSummary(0)" id="btn-lesson-0" class="lesson-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-stone-200 transition">
+                        ⚡ Bảng So Sánh Siêu Tốc
+                    </button>
+                </div>
+
+                <!-- Highlight Keyword Filter -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleKeywordsOnly()" id="btn-keyword-mode" class="px-3 py-2 rounded-xl text-xs font-bold border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 transition">
+                        ✨ Làm nổi từ khóa thi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Summary Content -->
+            <div id="summary-content-area" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== TAB 2: FLASHCARDS & TỰ KIỂM TRA ĐIỀN KHUYẾT ==================== -->
+        <section id="section-flashcards" class="hidden space-y-5 fade-in">
+            <!-- Controls -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="fc-lesson-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+                        <option value="all">Tất cả Bài 4 – Bài 6 (30 thẻ)</option>
+                        <option value="4">Bài 4: Văn minh Phương Đông</option>
+                        <option value="5">Bài 5: Văn minh Phương Tây</option>
+                        <option value="6">Bài 6: Cách mạng Công nghiệp</option>
+                    </select>
+
+                    <div class="inline-flex rounded-xl bg-stone-100 dark:bg-slate-800 p-1 border border-stone-200 dark:border-slate-700">
+                        <button onclick="setFCMode('flip')" id="fc-mode-flip" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs">
+                            🔄 Lật Thẻ 3D
+                        </button>
+                        <button onclick="setFCMode('fill')" id="fc-mode-fill" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">
+                            ✍️ Tự Kiểm Tra Điền Từ Khóa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        🔀 Tráo thẻ
+                    </button>
+                    <span id="fc-progress-label" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 px-2">
+                        Thẻ 1 / 30
+                    </span>
+                </div>
+            </div>
+
+            <!-- Mode A: 3D Flip Card -->
+            <div id="fc-flip-container" class="max-w-2xl mx-auto space-y-4">
+                <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80 w-full">
+                    <div id="fc-card-inner" class="relative w-full h-full transform-style-3d">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-stone-200 dark:border-slate-800 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span id="fc-front-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                                    Bài 4
+                                </span>
+                                <span id="fc-mastered-badge" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hidden">
+                                    ✓ Đã thuộc
+                                </span>
+                            </div>
+                            <div class="text-center my-auto space-y-3">
+                                <span class="text-xs uppercase tracking-wider font-bold text-slate-400">Câu hỏi gợi nhớ</span>
+                                <h3 id="fc-front-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                                    ...
+                                </h3>
+                            </div>
+                            <p class="text-center text-xs text-slate-400">👆 Chạm vào thẻ (hoặc nhấn phím Space) để xem đáp án</p>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/20">Đáp án chuẩn SGK</span>
+                                <span id="fc-keyword-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-black/20">Từ khóa</span>
+                            </div>
+                            <div class="text-center my-auto space-y-3">
+                                <p id="fc-back-text" class="text-base sm:text-xl font-bold leading-relaxed">
+                                    ...
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-center gap-3 pt-2" onclick="event.stopPropagation()">
+                                <button onclick="markFlashcardMastered(false)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+                                    🔁 Cần ôn lại
+                                </button>
+                                <button onclick="markFlashcardMastered(true)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                                    ✅ Đã thuộc lòng
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Navigation -->
+                <div class="flex items-center justify-between gap-3">
+                    <button onclick="prevFlashcard()" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:bg-stone-100 font-bold text-sm transition">
+                        ← Thẻ trước
+                    </button>
+                    <button onclick="flipCard()" class="px-5 py-3 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-sm transition">
+                        🔄 Lật thẻ
+                    </button>
+                    <button onclick="nextFlashcard()" class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">
+                        Thẻ tiếp →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mode B: Active Recall Fill-in-the-blank -->
+            <div id="fc-fill-container" class="hidden max-w-2xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="flex items-center justify-between">
+                    <span id="fill-lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Bài 4</span>
+                    <button onclick="toggleFillHint()" class="text-xs font-bold text-amber-600 hover:underline">💡 Gợi ý chữ cái đầu</button>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 id="fill-question-text" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed"></h3>
+                    <p id="fill-hint-box" class="hidden text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="fill-user-input" placeholder="Nhập từ khóa chính xác (VD: Giêm Oát, Phục hưng...)" onkeydown="if(event.key==='Enter') checkFillAnswer()"
+                        class="flex-1 px-4 py-3 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                    <button onclick="checkFillAnswer()" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition shrink-0">
+                        Kiểm tra
+                    </button>
+                </div>
+
+                <div id="fill-feedback" class="hidden p-4 rounded-xl text-sm space-y-1"></div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-stone-100 dark:border-slate-800">
+                    <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-bold">← Câu trước</button>
+                    <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">Câu tiếp →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: LUYỆN TRẮC NGHIỆM CHUYÊN SÂU ==================== -->
+        <section id="section-quiz" class="hidden space-y-4 fade-in">
+            <!-- Top Filter & Anti-Rote Controls -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="quiz-lesson-filter" onchange="applyQuizFilters()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+                        <option value="all">Tất cả chuyên đề (48 câu)</option>
+                        <option value="4">Bài 4: Văn minh Phương Đông (16 câu)</option>
+                        <option value="5">Bài 5: Văn minh Phương Tây (16 câu)</option>
+                        <option value="6">Bài 6: Cách mạng Công nghiệp (16 câu)</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-stone-100 dark:bg-slate-800 px-3 py-2 rounded-xl">
+                        <input type="checkbox" id="chk-shuffle-q" onchange="applyQuizFilters()" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+                        <span class="font-semibold">Tráo thứ tự câu hỏi</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-stone-100 dark:bg-slate-800 px-3 py-2 rounded-xl">
+                        <input type="checkbox" id="chk-shuffle-opt" checked onchange="renderQuizQuestion()" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+                        <span class="font-semibold">Tráo đáp án A-B-C-D</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Question Box -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div id="quiz-card" class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs">
+                        <!-- Dynamic MCQ -->
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <button onclick="prevQuizQuestion()" class="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:bg-stone-100 font-bold text-sm transition">
+                            ← Câu trước
+                        </button>
+                        <span id="quiz-counter" class="text-xs sm:text-sm font-bold text-slate-500">Câu 1 / 48</span>
+                        <button onclick="nextQuizQuestion()" class="px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">
+                            Câu tiếp →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigator Grid -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-sm">Danh Sách Câu Hỏi</h3>
+                            <button onclick="resetQuizSubset()" class="text-xs text-rose-600 hover:underline font-semibold">Làm lại bộ này</button>
+                        </div>
+                        <div id="quiz-nav-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-80 overflow-y-auto pr-1">
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-500">
+                            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-emerald-500 inline-block"></i> Đúng</span>
+                            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-rose-500 inline-block"></i> Sai</span>
+                            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-stone-200 dark:bg-slate-700 inline-block"></i> Chưa làm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: SỔ TAY CÂU SAI ==================== -->
+        <section id="section-wrongbook" class="hidden space-y-4 fade-in">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Sổ Tay Câu Sai & Cần Khắc Sâu</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Những câu trắc nghiệm bạn từng chọn nhầm sẽ tự động được lưu tại đây kèm giải thích chi tiết.</p>
+                </div>
+                <button onclick="clearWrongBook()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold border border-rose-200 dark:border-rose-800">
+                    Xóa toàn bộ sổ tay
+                </button>
+            </div>
+            <div id="wrongbook-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== TAB 5: THỐNG KÊ ĐIỂM SỐ ==================== -->
+        <section id="section-stats" class="hidden space-y-5 fade-in">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold">Thống Kê Tiến Độ & Độ Chính Xác Từng Bài</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Theo dõi mức độ nắm vững kiến thức Bài 4, Bài 5, Bài 6 để tối ưu thời gian ôn thi.</p>
+                    </div>
+                    <button onclick="resetAllProgress()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold border border-rose-200 dark:border-rose-800">
+                        🗑️ Đặt lại toàn bộ tiến độ
+                    </button>
+                </div>
+
+                <div id="stats-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal -->
+    <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-slate-900 max-w-md w-full p-6 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-2xl space-y-4 fade-in">
+            <h3 id="modal-heading" class="text-lg font-extrabold">Xác nhận</h3>
+            <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeAppModal()" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-sm font-bold">Hủy</button>
+                <button id="modal-ok-btn" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl"></div>
+
+    <script>
+        // ==================== 1. DỮ LIỆU TÓM TẮT CỐT LÕI (BÀI 4, 5, 6 - SGK KNTT) ====================
+        const SUMMARY_DATA = {
+            4: {
+                title: "Bài 4: Một số nền văn minh phương Đông thời cổ - trung đại",
+                subtitle: "Lưu vực các dòng sông lớn (sông Nin, Hoàng Hà - Trường Giang, sông Ấn - sông Hằng) • Nền tảng văn minh nhân loại.",
+                cards: [
+                    {
+                        badge: "1. Văn minh Ai Cập cổ đại",
+                        color: "amber",
+                        items: [
+                            { label: "Chữ viết", text: "Sáng tạo ra <mark class='kw'>chữ tượng hình</mark> (khoảng hơn 3000 năm TCN), viết trên giấy <mark class='kw'>Pa-pi-rút</mark>, khắc trên đá." },
+                            { label: "Toán học & Thiên văn", text: "Giỏi hình học, tính được số <mark class='kw'>Pi ≈ 3,16</mark>, sử dụng hệ đếm thập phân. Sáng tạo ra <mark class='kw'>Dương lịch cổ</mark> (1 năm có 365 ngày chia 12 tháng) và đồng hồ mặt trời." },
+                            { label: "Kiến trúc & Điêu khắc", text: "Tiêu biểu là hệ thống <mark class='kw'>Kim tự tháp</mark> (Kê-ốp) và tượng Nhân sư (Xphanh) thể hiện quyền uy pharaông." },
+                            { label: "Y học & Kĩ thuật", text: "Kĩ thuật <mark class='kw'>ướp xác</mark> đạt trình độ cao giúp hiểu rõ cấu tạo cơ thể người và giải phẫu." }
+                        ]
+                    },
+                    {
+                        badge: "2. Văn minh Trung Hoa cổ - trung đại",
+                        color: "rose",
+                        items: [
+                            { label: "Chữ viết", text: "Từ <mark class='kw'>chữ giáp cốt</mark> (khắc trên mai rùa, xương thú thời Thương), kim văn phát triển thành chữ Hán ngày nay." },
+                            { label: "Tứ đại phát minh", text: "4 phát minh vĩ đại thay đổi thế giới: <mark class='kw'>Kĩ thuật làm giấy</mark> (Thái Luân), <mark class='kw'>kĩ thuật in</mark> (Tất Thăng), <mark class='kw'>la bàn</mark> và <mark class='kw'>thuốc súng</mark>." },
+                            { label: "Tư tưởng & Tôn giáo", text: "Thời Xuân Thu - Chiến Quốc xuất hiện 'Bách gia chư tử': <mark class='kw'>Nho gia</mark> (Khổng Tử), <mark class='kw'>Đạo gia</mark> (Lão Tử), <mark class='kw'>Pháp gia</mark> (Hàn Phi Tử), <mark class='kw'>Mặc gia</mark> (Mặc Tử). Du nhập và phát triển Phật giáo." },
+                            { label: "Sử học & Văn học", text: "Bộ <mark class='kw'>Sử ký của Tư Mã Thiên</mark>. Văn học rực rỡ với Kinh Thi, thơ Đường và <mark class='kw'>Tứ đại danh tác</mark> (Tam quốc diễn nghĩa, Thủy hử, Tây du ký, Hồng lâu mộng)." },
+                            { label: "Kiến trúc", text: "<mark class='kw'>Vạn Lý Trường Thành</mark>, Tử Cấm Thành (Cố Cung), Lăng mộ Tần Thủy Hoàng." }
+                        ]
+                    },
+                    {
+                        badge: "3. Văn minh Ấn Độ cổ - trung đại",
+                        color: "emerald",
+                        items: [
+                            { label: "Chữ viết", text: "Chữ cổ trên ấn triện (văn minh sông Ấn), sau sáng tạo ra <mark class='kw'>chữ Phạn (Sanskrit)</mark> làm cơ sở cho nhiều chữ viết Đông Nam Á." },
+                            { label: "Toán học", text: "Sáng tạo hệ thống <mark class='kw'>10 chữ số (gồm số 0)</mark> — người Ả Rập tiếp thu truyền sang châu Âu nên gọi là chữ số Ả Rập." },
+                            { label: "Tôn giáo lớn", text: "Quê hương của <mark class='kw'>Phật giáo</mark> (Thích Ca Mâu Ni) và <mark class='kw'>Hin-đu giáo</mark> (Ấn Độ giáo), ảnh hưởng sâu rộng tới khu vực Đông Nam Á." },
+                            { label: "Văn học & Kiến trúc", text: "Hai bộ sử thi đồ sộ <mark class='kw'>Mahabharata</mark> và <mark class='kw'>Ramayana</mark>, kịch Sơ-cun-tơ-la. Kiến trúc đặc sắc: <mark class='kw'>Đại bảo tháp Sanchi</mark>, chùa hang Ajanta, lăng <mark class='kw'>Taj Mahal</mark>." }
+                        ]
+                    }
+                ]
+            },
+            5: {
+                title: "Bài 5: Một số nền văn minh phương Tây thời cổ - trung đại",
+                subtitle: "Văn minh Hy Lạp - La Mã cổ đại (bán đảo Nam Âu ven Địa Trung Hải) & Văn minh thời Phục hưng (thế kỉ XIV - XVII).",
+                cards: [
+                    {
+                        badge: "1. Văn minh Hy Lạp – La Mã thời cổ đại",
+                        color: "indigo",
+                        items: [
+                            { label: "Chữ viết & Chữ số", text: "Hy Lạp xây dựng bảng chữ cái ghi âm hoàn thiện với <mark class='kw'>24 chữ cái</mark>. La Mã cải tiến thành <mark class='kw'>chữ La-tinh</mark> (phổ biến nhất thế giới) và hệ thống <mark class='kw'>chữ số La Mã</mark> (I, V, X, L, C, D, M)." },
+                            { label: "Văn học & Nghệ thuật", text: "Hai bộ sử thi <mark class='kw'>I-li-át và Ô-đi-xê của Hô-me</mark>; kịch A-chi-lút, Xô-phô-clơ (Ơ-đíp làm vua), Ơ-ri-pít; thơ Ô-vi-đi-ớt. Kiến trúc: <mark class='kw'>Đền Pác-tê-nông</mark> (Hy Lạp), <mark class='kw'>Đấu trường Cô-li-dê</mark> (La Mã). Điêu khắc: tượng Lực sĩ ném đĩa, <mark class='kw'>tượng thần Vệ nữ Mi-lô</mark>." },
+                            { label: "Khoa học & Kĩ thuật", text: "Dương lịch La Mã (<mark class='kw'>365 ngày và 1/4 ngày</mark>). Toán - Vật lí: <mark class='kw'>Ta-lét, Pi-ta-go, Ơ-ơ-clít, Ác-si-mét</mark>. Y học: <mark class='kw'>Hi-pô-crát</mark> (cha đẻ Y học phương Tây). Sử học: <mark class='kw'>Hê-rô-đốt</mark>, Tuy-xi-dít. Ứng dụng bê tông, đòn bẩy, máy bắn đá." },
+                            { label: "Tư tưởng & Tôn giáo", text: "Quê hương triết học phương Tây: phái <mark class='kw'>duy vật</mark> (Ta-lét, Hê-ra-clít, Đê-mô-crít) và <mark class='kw'>duy tâm</mark> (Xô-crát, Pla-tôn, Pi-ta-go). Hình thành <mark class='kw'>Cơ Đốc giáo</mark> (thế kỉ I, đến đầu thế kỉ IV được La Mã công nhận)." },
+                            { label: "Thể thao", text: "Tổ chức <mark class='kw'>Đại hội Ô-lim-pic</mark> từ năm <mark class='kw'>776 TCN</mark> (4 năm/lần tại đền thờ thần Dớt, phần thưởng là vòng nguyệt quế)." }
+                        ]
+                    },
+                    {
+                        badge: "2. Văn minh thời Phục hưng (Thế kỉ XIV – XVII)",
+                        color: "violet",
+                        items: [
+                            { label: "Khái niệm & Bối cảnh", text: "Khởi nguồn từ <mark class='kw'>I-ta-li-a</mark>, khôi phục tinh hoa văn minh Hy Lạp – La Mã cổ đại, chống lại sự kìm hãm của Giáo hội và chế độ phong kiến." },
+                            { label: "Văn học đỉnh cao", text: "Thơ: <mark class='kw'>Đan-tê</mark> (Thần khúc), Pê-trác-ca. Tiểu thuyết: Bô-ca-xi-ô (Mười ngày), Ra-bơ-le, <mark class='kw'>Xéc-van-tét</mark> (Đôn Ki-hô-tê). Kịch kiệt xuất: <mark class='kw'>Uy-li-am Sếch-xpia</mark> (Hăm-lét, Rô-mê-ô và Giu-li-ét)." },
+                            { label: "Hội họa & Kiến trúc", text: "<mark class='kw'>Lê-ô-na đơ Vanh-xi</mark> (Nàng Mô-na Li-sa, Bữa tiệc cuối cùng), <mark class='kw'>Mi-ken-lăng-giơ</mark> (Tượng Đa-vít, Đức Mẹ sầu bi), <mark class='kw'>Ra-pha-en</mark> (Trường học A-ten). Kiến trúc: Vương cung Thánh đường Thánh Phê-rô." },
+                            { label: "Khoa học & Tư tưởng", text: "Thiên văn học đẩy lùi Thần học: <mark class='kw'>Cô-péc-ních</mark> (thuyết Nhật tâm), Bru-nô, <mark class='kw'>Ga-li-lê</mark> (kính thiên văn). Triết học duy vật: <mark class='kw'>Phran-xít Bê-cơn, Đê-các-tơ</mark>." },
+                            { label: "Ý nghĩa lịch sử", text: "Là <mark class='kw'>cuộc đấu tranh công khai đầu tiên</mark> trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống phong kiến lỗi thời, đề cao giá trị con người (Chủ nghĩa nhân văn)." }
+                        ]
+                    }
+                ]
+            },
+            6: {
+                title: "Bài 6: Các cuộc cách mạng công nghiệp thời kì cận đại",
+                subtitle: "Bước chuyển vĩ đại từ sản xuất thủ công sang cơ khí hóa và tự động hóa (Nửa sau thế kỉ XVIII – đầu thế kỉ XX).",
+                cards: [
+                    {
+                        badge: "1. Cách mạng công nghiệp lần thứ nhất (Nửa sau TK XVIII – giữa TK XIX)",
+                        color: "sky",
+                        items: [
+                            { label: "Nơi khởi đầu & Ngành tiên phong", text: "Khởi đầu ở <mark class='kw'>nước Anh</mark> (nhờ có vốn, nhân công, tài nguyên than sắt và thể chế tiến bộ), bắt đầu từ <mark class='kw'>ngành công nghiệp nhẹ (dệt)</mark>." },
+                            { label: "Phát minh ngành dệt", text: "<mark class='kw'>Thoi bay</mark> của Giôn Cay (1733); <mark class='kw'>máy kéo sợi Gien-ni</mark> của Giêm Ha-gri-vơ (1764); máy kéo sợi chạy sức nước của Ác-crai-tơ (1769); máy dệt chạy sức nước của Các-rai (1785)." },
+                            { label: "Động lực & Luyện kim", text: "Năm <mark class='kw'>1784, Giêm Oát</mark> phát minh <mark class='kw'>máy hơi nước</mark> (tạo nguồn động lực vạn năng, đưa nhà máy rời xa bờ sông vào đô thị). Hen-ri Cót phát minh lò luyện gang thành sắt." },
+                            { label: "Giao thông vận tải", text: "Năm <mark class='kw'>1814, Xti-phen-xơn</mark> chế tạo thành công <mark class='kw'>đầu máy xe lửa</mark> chạy bằng hơi nước. Phơn-tơn chế tạo tàu thủy chạy bằng động cơ hơi nước (1807)." }
+                        ]
+                    },
+                    {
+                        badge: "2. Cách mạng công nghiệp lần thứ hai (Cuối TK XIX – đầu TK XX)",
+                        color: "teal",
+                        items: [
+                            { label: "Quốc gia đi đầu & Năng lượng", text: "Lan rộng sang <mark class='kw'>Mỹ, Đức, Pháp, Anh</mark>. Chuyển từ thời đại hơi nước sang <mark class='kw'>thời đại điện khí hóa</mark> (Pha-ra-đây tìm ra cảm ứng điện từ; <mark class='kw'>Ê-đi-xơn</mark> phát minh bóng đèn điện; Tét-xla phát triển dòng điện xoay chiều)." },
+                            { label: "Động cơ & Hàng không", text: "Phát minh <mark class='kw'>động cơ đốt trong</mark> dùng nhiên liệu dầu mỏ. Các Ben-xơ chế tạo ô tô (1886). Năm <mark class='kw'>1903, anh em nhà Rai</mark> chế tạo thành công <mark class='kw'>máy bay</mark> đầu tiên." },
+                            { label: "Thông tin liên lạc & Sản xuất", text: "Điện tín của Moóc-xơ, <mark class='kw'>điện thoại của A. G. Ben</mark> (1876), sóng vô tuyến của Mác-cô-ni. <mark class='kw'>Hen-ri Pho</mark> áp dụng <mark class='kw'>dây chuyền sản xuất hàng loạt</mark> ô tô." }
+                        ]
+                    },
+                    {
+                        badge: "3. Ý nghĩa và tác động của hai cuộc cách mạng công nghiệp",
+                        color: "orange",
+                        items: [
+                            { label: "Đối với kinh tế", text: "Thúc đẩy <mark class='kw'>năng suất lao động tăng vọt</mark>, chuyển nền sản xuất từ thủ công sang <mark class='kw'>cơ khí hóa, điện khí hóa</mark>, hình thành các trung tâm công nghiệp lớn và thúc đẩy giao lưu toàn cầu." },
+                            { label: "Đối với xã hội (Tích cực)", text: "Hình thành <mark class='kw'>hai giai cấp cơ bản</mark> của xã hội tư bản: <mark class='kw'>Tư sản công nghiệp</mark> và <mark class='kw'>Vô sản công nghiệp</mark>. Đô thị hóa diễn ra mạnh mẽ." },
+                            { label: "Mặt trái & Hạn chế", text: "Gia tăng <mark class='kw'>bóc lột lao động</mark> (cả phụ nữ, trẻ em), dẫn đến phong trào đấu tranh của công nhân. Gây <mark class='kw'>ô nhiễm môi trường</mark> và đẩy mạnh xâm lược thuộc địa." }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // ==================== 2. HỆ THỐNG CÂU HỎI - ĐÁP ÁN (30 FLASHCARDS) ====================
+        const FLASHCARDS_DATA = [
+            { id: "fc1", lesson: 4, q: "Người Ai Cập cổ đại viết chữ tượng hình trên chất liệu đặc trưng nào?", a: "Giấy Pa-pi-rút (làm từ thân cây sậy Pa-pi-rút ven sông Nin) và khắc trên đá.", kw: "Giấy Pa-pi-rút" },
+            { id: "fc2", lesson: 4, q: "Thành tựu toán học và thiên văn nổi bật nhất của Ai Cập cổ đại là gì?", a: "Tính được số Pi ≈ 3,16, giỏi hình học và sáng tạo ra Dương lịch cổ (1 năm 365 ngày).", kw: "Pi ≈ 3,16 & Dương lịch" },
+            { id: "fc3", lesson: 4, q: "Kĩ thuật nào giúp người Ai Cập cổ đại hiểu biết sâu sắc về cấu tạo cơ thể người?", a: "Kĩ thuật ướp xác.", kw: "Ướp xác" },
+            { id: "fc4", lesson: 4, q: "Kể tên 'Tứ đại phát minh' kĩ thuật của văn minh Trung Hoa thời cổ - trung đại?", a: "Kĩ thuật làm giấy, kĩ thuật in, la bàn và thuốc súng.", kw: "Giấy, in, la bàn, thuốc súng" },
+            { id: "fc5", lesson: 4, q: "Loại chữ viết cổ nhất của Trung Hoa khắc trên mai rùa, xương thú thời nhà Thương gọi là gì?", a: "Chữ giáp cốt.", kw: "Chữ giáp cốt" },
+            { id: "fc6", lesson: 4, q: "Ai là người sáng lập học thuyết Nho gia ở Trung Hoa cổ đại?", a: "Khổng Tử (sau được Mạnh Tử phát triển).", kw: "Khổng Tử" },
+            { id: "fc7", lesson: 4, q: "Tác giả bộ 'Sử ký' nổi tiếng của sử học Trung Hoa cổ đại là ai?", a: "Tư Mã Thiên.", kw: "Tư Mã Thiên" },
+            { id: "fc8", lesson: 4, q: "Loại chữ viết cổ điển nổi tiếng của Ấn Độ là chữ gì?", a: "Chữ Phạn (Sanskrit).", kw: "Chữ Phạn" },
+            { id: "fc9", lesson: 4, q: "Đóng góp vĩ đại nhất của người Ấn Độ cổ đại cho toán học thế giới là gì?", a: "Sáng tạo hệ thống 10 chữ số, đặc biệt là chữ số 0.", kw: "Số 0" },
+            { id: "fc10", lesson: 4, q: "Hai bộ sử thi vĩ đại của văn học Ấn Độ cổ đại là gì?", a: "Mahabharata và Ramayana.", kw: "Mahabharata & Ramayana" },
+
+            { id: "fc11", lesson: 5, q: "Bảng chữ cái Hy Lạp cổ đại hoàn thiện vào cuối thế kỉ IV TCN gồm bao nhiêu chữ cái?", a: "24 chữ cái (làm cơ sở cho chữ La-tinh sau này).", kw: "24 chữ cái" },
+            { id: "fc12", lesson: 5, q: "Ai là tác giả của hai bộ sử thi nổi tiếng Hy Lạp cổ đại 'I-li-át' và 'Ô-đi-xê'?", a: "Nhà thơ mù Hô-me.", kw: "Hô-me" },
+            { id: "fc13", lesson: 5, q: "Công trình kiến trúc đền thờ nổi tiếng nhất trên đồi Ác-cô-pô-lít (A-ten, Hy Lạp) là gì?", a: "Đền Pác-tê-nông.", kw: "Đền Pác-tê-nông" },
+            { id: "fc14", lesson: 5, q: "Ai được mệnh danh là 'cha đẻ của nền Y học phương Tây' thời Hy Lạp cổ đại?", a: "Danh y Hi-pô-crát.", kw: "Hi-pô-crát" },
+            { id: "fc15", lesson: 5, q: "Sử gia đầu tiên của Hy Lạp cổ đại với tác phẩm 'Lịch sử cuộc chiến tranh Hy Lạp – Ba Tư' là ai?", a: "Hê-rô-đốt.", kw: "Hê-rô-đốt" },
+            { id: "fc16", lesson: 5, q: "Đại hội thể thao Ô-lim-pic ở Hy Lạp cổ đại bắt đầu tổ chức từ năm nào, bao lâu một lần?", a: "Từ năm 776 TCN, định kì 4 năm một lần tại đền thờ thần Dớt.", kw: "Năm 776 TCN" },
+            { id: "fc17", lesson: 5, q: "Phong trào Văn hóa Phục hưng (thế kỉ XIV – XVII) bắt đầu từ quốc gia nào?", a: "I-ta-li-a.", kw: "I-ta-li-a" },
+            { id: "fc18", lesson: 5, q: "Ai là tác giả của các kiệt tác hội họa Phục hưng 'Nàng Mô-na Li-sa' và 'Bữa tiệc cuối cùng'?", a: "Danh họa Lê-ô-na đơ Vanh-xi.", kw: "Lê-ô-na đơ Vanh-xi" },
+            { id: "fc19", lesson: 5, q: "Nhà khoa học Ba Lan nào thời Phục hưng đã đưa ra thuyết Nhật tâm (Mặt Trời là trung tâm)?", a: "Ni-cô-lai Cô-péc-ních.", kw: "Cô-péc-ních" },
+            { id: "fc20", lesson: 5, q: "Nhà viết kịch vĩ đại nhất nước Anh thời Phục hưng với 'Hăm-lét', 'Rô-mê-ô và Giu-li-ét' là ai?", a: "Uy-li-am Sếch-xpia.", kw: "Uy-li-am Sếch-xpia" },
+
+            { id: "fc21", lesson: 6, q: "Cuộc Cách mạng công nghiệp lần thứ nhất (nửa sau TK XVIII) khởi đầu từ nước nào và ngành nào?", a: "Khởi đầu từ nước Anh, tiên phong là ngành công nghiệp dệt.", kw: "Nước Anh & ngành dệt" },
+            { id: "fc22", lesson: 6, q: "Ai là người phát minh ra máy hơi nước năm 1784?", a: "Giêm Oát (James Watt).", kw: "Giêm Oát" },
+            { id: "fc23", lesson: 6, q: "Phát minh 'thoi bay' (1733) làm tăng gấp đôi năng suất dệt là của ai?", a: "Giôn Cay (John Kay).", kw: "Giôn Cay" },
+            { id: "fc24", lesson: 6, q: "Năm 1814, ai là người chế tạo thành công đầu máy xe lửa chạy bằng hơi nước?", a: "Xti-phen-xơn (George Stephenson).", kw: "Xti-phen-xơn" },
+            { id: "fc25", lesson: 6, q: "Nguồn năng lượng mới đặc trưng của Cách mạng công nghiệp lần thứ hai (cuối TK XIX – đầu TK XX) là gì?", a: "Điện năng (cùng với động cơ đốt trong sử dụng dầu mỏ).", kw: "Điện năng" },
+            { id: "fc26", lesson: 6, q: "Ai là nhà phát minh người Mỹ chế tạo bóng đèn điện sợi đốt và xây dựng nhà máy điện đầu tiên?", a: "Tô-mát Ê-đi-xơn.", kw: "Ê-đi-xơn" },
+            { id: "fc27", lesson: 6, q: "Năm 1903, ai là người chế tạo thành công chiếc máy bay đầu tiên trên thế giới?", a: "Anh em nhà Rai (Wilbur và Orville Wright).", kw: "Anh em nhà Rai" },
+            { id: "fc28", lesson: 6, q: "Ai là người đầu tiên áp dụng dây chuyền sản xuất hàng loạt trong công nghiệp chế tạo ô tô?", a: "Hen-ri Pho (Henry Ford).", kw: "Hen-ri Pho" },
+            { id: "fc29", lesson: 6, q: "Cách mạng công nghiệp đã làm hình thành hai giai cấp cơ bản nào trong xã hội tư bản?", a: "Giai cấp tư sản công nghiệp và giai cấp vô sản công nghiệp.", kw: "Tư sản & Vô sản" },
+            { id: "fc30", lesson: 6, q: "Tác động tiêu cực về môi trường và xã hội của các cuộc cách mạng công nghiệp là gì?", a: "Gây ô nhiễm môi trường, bóc lột sức lao động (phụ nữ, trẻ em) và thúc đẩy xâm lược thuộc địa.", kw: "Ô nhiễm & bóc lột" }
+        ];
+
+        // ==================== 3. NGÂN HÀNG 48 CÂU TRẮC NGHIỆM CHUYÊN SÂU ====================
+        const QUIZ_DATA = [
+            // --- BÀI 4: VĂN MINH PHƯƠNG ĐÔNG (16 CÂU) ---
+            {
+                id: "q4_1", lesson: 4,
+                question: "Cơ sở hình thành của các nền văn minh phương Đông thời cổ đại đều gắn liền với yếu tố tự nhiên nào?",
+                options: ["Lưu vực các dòng sông lớn có đất đai phù sa màu mỡ.", "Các bán đảo ven bờ Địa Trung Hải nhiều vũng vịnh.", "Các cao nguyên khô cằn giàu tài nguyên khoáng sản.", "Các quần đảo núi lửa nằm giữa đại dương."],
+                answer: 0,
+                explain: "Ai Cập (sông Nin), Trung Hoa (Hoàng Hà, Trường Giang), Ấn Độ (sông Ấn, sông Hằng) đều hình thành bên các dòng sông lớn thuận lợi cho nông nghiệp."
+            },
+            {
+                id: "q4_2", lesson: 4,
+                question: "Loại chữ viết cổ nhất của người Ai Cập cổ đại được gọi là gì?",
+                options: ["Chữ tượng hình.", "Chữ giáp cốt.", "Chữ Phạn.", "Chữ La-tinh."],
+                answer: 0,
+                explain: "Người Ai Cập cổ đại sáng tạo ra chữ tượng hình từ khoảng hơn 3000 năm TCN, mô phỏng sự vật để biểu đạt ý nghĩa."
+            },
+            {
+                id: "q4_3", lesson: 4,
+                question: "Thành tựu nào sau đây chứng tỏ trình độ toán học và thiên văn học xuất sắc của người Ai Cập cổ đại?",
+                options: ["Tính được số Pi ≈ 3,16 và sáng tạo ra Dương lịch cổ.", "Đề xuất thuyết Nhật tâm Mặt Trời ở trung tâm.", "Sáng tạo ra chữ số 0 và hệ thập phân hiện đại.", "Chế tạo ra kính thiên văn quan sát các hành tinh."],
+                answer: 0,
+                explain: "Người Ai Cập cổ đại tính được số Pi ≈ 3,16, giỏi hình học đo đạc ruộng đất và lập ra Dương lịch cổ 1 năm có 365 ngày."
+            },
+            {
+                id: "q4_4", lesson: 4,
+                question: "Công trình kiến trúc nào sau đây là biểu tượng tiêu biểu nhất của văn minh Ai Cập cổ đại?",
+                options: ["Kim tự tháp Kê-ốp.", "Đền Pác-tê-nông.", "Đại bảo tháp Sanchi.", "Vạn Lý Trường Thành."],
+                answer: 0,
+                explain: "Kim tự tháp Kê-ốp trên cao nguyên Ghiza là công trình kiến trúc kỳ vĩ tiêu biểu nhất của Ai Cập cổ đại."
+            },
+            {
+                id: "q4_5", lesson: 4,
+                question: "Kĩ thuật ướp xác của người Ai Cập cổ đại đã thúc đẩy trực tiếp sự phát triển của lĩnh vực nào?",
+                options: ["Y học và giải phẫu học.", "Thiên văn học và lịch pháp.", "Luyện kim và đóng tàu.", "Triết học và luật pháp."],
+                answer: 0,
+                explain: "Nhờ tục ướp xác, người Ai Cập cổ đại hiểu rõ cấu tạo các bộ phận bên trong cơ thể người, thúc đẩy y học và giải phẫu phát triển."
+            },
+            {
+                id: "q4_6", lesson: 4,
+                question: "Loại chữ viết cổ của Trung Hoa thời nhà Thương được khắc trên mai rùa và xương thú gọi là:",
+                options: ["Chữ giáp cốt.", "Chữ tượng hình Pa-pi-rút.", "Chữ Phạn Sanskrit.", "Chữ hình nêm."],
+                answer: 0,
+                explain: "Chữ viết thời Thương khắc trên mai rùa (giáp) và xương thú (cốt) nên gọi là chữ giáp cốt."
+            },
+            {
+                id: "q4_7", lesson: 4,
+                question: "Bốn phát minh kĩ thuật vĩ đại của văn minh Trung Hoa thời cổ - trung đại ('Tứ đại phát minh') gồm:",
+                options: ["Kĩ thuật làm giấy, kĩ thuật in, la bàn và thuốc súng.", "Máy hơi nước, la bàn, thuốc súng và đồng hồ cơ.", "Kĩ thuật làm giấy, kính thiên văn, la bàn và dệt lụa.", "Thuốc súng, chữ số 0, kĩ thuật in và tàu thủy."],
+                answer: 0,
+                explain: "Tứ đại phát minh của Trung Hoa gồm: kĩ thuật làm giấy, kĩ thuật in, la bàn và thuốc súng."
+            },
+            {
+                id: "q4_8", lesson: 4,
+                question: "Học thuyết tư tưởng nào ở Trung Hoa cổ đại đề cao 'nhân, lễ, nghĩa, trí, tín' và trật tự tôn ti xã hội?",
+                options: ["Nho gia.", "Đạo gia.", "Pháp gia.", "Mặc gia."],
+                answer: 0,
+                explain: "Nho gia do Khổng Tử sáng lập đề cao đạo đức (nhân, lễ, nghĩa, trí, tín) và trật tự lễ nghi để ổn định xã hội."
+            },
+            {
+                id: "q4_9", lesson: 4,
+                question: "Học thuyết tư tưởng nào ở Trung Hoa cổ đại chủ trương dùng pháp luật nghiêm minh để trị nước?",
+                options: ["Pháp gia.", "Nho gia.", "Đạo gia.", "Phật giáo."],
+                answer: 0,
+                explain: "Pháp gia (tiêu biểu là Hàn Phi Tử) chủ trương trị nước bằng pháp luật nghiêm khắc, thưởng phạt phân minh."
+            },
+            {
+                id: "q4_10", lesson: 4,
+                question: "Bộ thông sử nổi tiếng đầu tiên của Trung Hoa cổ đại do Tư Mã Thiên biên soạn có tên là:",
+                options: ["Sử ký.", "Hán thư.", "Xuân Thu.", "Tư trị thông giám."],
+                answer: 0,
+                explain: "Bộ 'Sử ký' của Tư Mã Thiên ghi chép lịch sử Trung Quốc từ thời Hoàng Đế đến thời Hán Vũ Đế."
+            },
+            {
+                id: "q4_11", lesson: 4,
+                question: "Tác phẩm nào sau đây không thuộc 'Tứ đại danh tác' của văn học Trung Hoa thời Minh - Thanh?",
+                options: ["Sử ký.", "Tam quốc diễn nghĩa.", "Tây du ký.", "Hồng lâu mộng."],
+                answer: 0,
+                explain: "Tứ đại danh tác gồm: Tam quốc diễn nghĩa, Thủy hử, Tây du ký và Hồng lâu mộng. 'Sử ký' là tác phẩm sử học thời Hán."
+            },
+            {
+                id: "q4_12", lesson: 4,
+                question: "Người Ấn Độ cổ đại đã sáng tạo ra loại chữ viết cổ điển nào làm cơ sở cho nhiều chữ viết ở Đông Nam Á?",
+                options: ["Chữ Phạn (Sanskrit).", "Chữ giáp cốt.", "Chữ La-tinh.", "Chữ tượng hình Ai Cập."],
+                answer: 0,
+                explain: "Chữ Phạn (Sanskrit) là hệ thống chữ viết cổ điển của Ấn Độ, ảnh hưởng sâu rộng tới văn hóa Đông Nam Á."
+            },
+            {
+                id: "q4_13", lesson: 4,
+                question: "Phát minh toán học nào của người Ấn Độ cổ đại được người Ả Rập tiếp thu và truyền sang châu Âu?",
+                options: ["Hệ thống 10 chữ số, đặc biệt là chữ số 0.", "Định lí Pi-ta-go về tam giác vuông.", "Hệ thống chữ số La Mã I, V, X, L, C, D, M.", "Công thức tính diện tích hình cầu."],
+                answer: 0,
+                explain: "Người Ấn Độ sáng tạo hệ thống 10 chữ số (0 đến 9); người Ả Rập học tập và truyền sang châu Âu nên thường gọi là chữ số Ả Rập."
+            },
+            {
+                id: "q4_14", lesson: 4,
+                question: "Hai tôn giáo lớn nào ra đời tại Ấn Độ thời cổ đại và có ảnh hưởng sâu sắc đến văn hóa Đông Nam Á?",
+                options: ["Phật giáo và Hin-đu giáo.", "Cơ Đốc giáo và Hồi giáo.", "Nho giáo và Đạo giáo.", "Do Thái giáo và Cơ Đốc giáo."],
+                answer: 0,
+                explain: "Ấn Độ là quê hương của Phật giáo (thế kỉ VI TCN) và Hin-đu giáo (Ấn Độ giáo)."
+            },
+            {
+                id: "q4_15", lesson: 4,
+                question: "Hai bộ sử thi vĩ đại của văn học Ấn Độ cổ đại là:",
+                options: ["Mahabharata và Ramayana.", "I-li-át và Ô-đi-xê.", "Thần khúc và Mười ngày.", "Tam quốc diễn nghĩa và Thủy hử."],
+                answer: 0,
+                explain: "Mahabharata và Ramayana là hai bộ sử thi đồ sộ, niềm tự hào của văn học Ấn Độ cổ đại."
+            },
+            {
+                id: "q4_16", lesson: 4,
+                question: "Công trình kiến trúc lăng mộ bằng đá cẩm thạch trắng nổi tiếng ở Ấn Độ thời trung đại là:",
+                options: ["Lăng Taj Mahal.", "Kim tự tháp Kê-ốp.", "Đấu trường Cô-li-dê.", "Tử Cấm Thành."],
+                answer: 0,
+                explain: "Lăng Taj Mahal được xây dựng thời vương triều Mô-gôn ở Ấn Độ, là kiệt tác kiến trúc kết hợp Ấn Độ và Hồi giáo."
+            },
+
+            // --- BÀI 5: VĂN MINH PHƯƠNG TÂY (16 CÂU) ---
+            {
+                id: "q5_1", lesson: 5,
+                question: "Văn minh Hy Lạp – La Mã thời cổ đại được hình thành ở khu vực địa lí nào?",
+                options: ["Các bán đảo Nam Âu ven bờ Địa Trung Hải.", "Lưu vực sông Nin ở vùng Đông Bắc châu Phi.", "Lưu vực sông Hoàng Hà và Trường Giang ở Đông Á.", "Đồng bằng Lưỡng Hà giữa sông Ti-grơ và Ơ-phơ-rát."],
+                answer: 0,
+                explain: "Văn minh Hy Lạp – La Mã cổ đại hình thành trên bán đảo Ban-căng và bán đảo I-ta-li-a ở Nam Âu ven Địa Trung Hải."
+            },
+            {
+                id: "q5_2", lesson: 5,
+                question: "Bảng chữ cái ghi âm hoàn thiện của người Hy Lạp cổ đại vào cuối thế kỉ IV TCN gồm bao nhiêu chữ cái?",
+                options: ["24 chữ cái.", "10 chữ cái.", "36 chữ cái.", "48 chữ cái."],
+                answer: 0,
+                explain: "Đến cuối thế kỉ IV TCN, bảng chữ cái Hy Lạp được hoàn thiện với 24 chữ cái, đơn giản và linh hoạt."
+            },
+            {
+                id: "q5_3", lesson: 5,
+                question: "Hệ thống chữ viết nào được người La Mã cổ đại sáng tạo trên cơ sở chữ Hy Lạp và trở thành chữ viết phổ biến nhất thế giới ngày nay?",
+                options: ["Chữ La-tinh.", "Chữ Phạn.", "Chữ giáp cốt.", "Chữ tượng hình."],
+                answer: 0,
+                explain: "Người La Mã dựa trên chữ viết Hy Lạp xây dựng nên chữ La-tinh, hiện là hệ chữ viết phổ biến nhất toàn cầu."
+            },
+            {
+                id: "q5_4", lesson: 5,
+                question: "Hai bộ sử thi đặt nền móng cho văn học Hy Lạp cổ đại của nhà thơ Hô-me là:",
+                options: ["I-li-át và Ô-đi-xê.", "Mahabharata và Ramayana.", "Thần khúc và Cuộc đời mới.", "Đôn Ki-hô-tê và Hăm-lét."],
+                answer: 0,
+                explain: "Hai bộ sử thi I-li-át và Ô-đi-xê của Hô-me lấy cảm hứng từ cuộc chiến thành Tơ-roa, đặt nền móng cho văn học phương Tây."
+            },
+            {
+                id: "q5_5", lesson: 5,
+                question: "Công trình kiến trúc tiêu biểu nào sau đây thuộc nền văn minh La Mã cổ đại?",
+                options: ["Đấu trường Cô-li-dê và Khải hoàn môn Công-xtăng-ti-nút.", "Đền Pác-tê-nông và Lăng mộ vua Mô-sô-lớt.", "Kim tự tháp Kê-ốp và Tượng Nhân sư.", "Vương cung Thánh đường Thánh Phê-rô."],
+                answer: 0,
+                explain: "Đấu trường Cô-li-dê và Khải hoàn môn Công-xtăng-ti-nút là công trình kiến trúc tiêu biểu của La Mã; đền Pác-tê-nông thuộc Hy Lạp."
+            },
+            {
+                id: "q5_6", lesson: 5,
+                question: "Lịch của người La Mã cổ đại tính được độ dài một năm là bao nhiêu ngày?",
+                options: ["365 ngày và 1/4 ngày.", "354 ngày chia 12 tháng.", "360 ngày tròn.", "366 ngày cố định."],
+                answer: 0,
+                explain: "Người La Mã tính được 1 năm có 365 ngày và 1/4 ngày (nên cứ 4 năm lại thêm 1 ngày nhuận), rất gần với Dương lịch ngày nay."
+            },
+            {
+                id: "q5_7", lesson: 5,
+                question: "Ai được coi là 'cha đẻ của nền Y học phương Tây' thời Hy Lạp cổ đại?",
+                options: ["Hi-pô-crát.", "Ác-si-mét.", "Pi-ta-go.", "Hê-rô-đốt."],
+                answer: 0,
+                explain: "Hi-pô-crát (thế kỉ V TCN) đặt nền móng cho y học khoa học phương Tây với các tri thức chẩn đoán, chữa bệnh và đạo đức nghề y."
+            },
+            {
+                id: "q5_8", lesson: 5,
+                question: "Sử gia đầu tiên của Hy Lạp cổ đại với tác phẩm 'Lịch sử cuộc chiến tranh Hy Lạp – Ba Tư' là:",
+                options: ["Hê-rô-đốt.", "Tuy-xi-dít.", "Tư Mã Thiên.", "Pô-li-bi-út."],
+                answer: 0,
+                explain: "Hê-rô-đốt được mệnh danh là 'cha đẻ của sử học phương Tây' với tác phẩm Lịch sử cuộc chiến tranh Hy Lạp – Ba Tư."
+            },
+            {
+                id: "q5_9", lesson: 5,
+                question: "Tôn giáo nào ra đời vào thế kỉ I ở phần lãnh thổ phía đông đế quốc La Mã và đến đầu thế kỉ IV được công nhận là tôn giáo chính thức?",
+                options: ["Cơ Đốc giáo (Ki-tô giáo).", "Phật giáo.", "Hin-đu giáo.", "Hồi giáo."],
+                answer: 0,
+                explain: "Cơ Đốc giáo hình thành thế kỉ I trong bối cảnh đấu tranh của nô lệ và dân nghèo; đầu thế kỉ IV được chính quyền La Mã công nhận."
+            },
+            {
+                id: "q5_10", lesson: 5,
+                question: "Đại hội thể thao Ô-lim-pic ở Hy Lạp cổ đại bắt đầu được tổ chức từ năm nào?",
+                options: ["Năm 776 TCN.", "Năm 566 TCN.", "Năm 1896.", "Năm 334 TCN."],
+                answer: 0,
+                explain: "Từ năm 776 TCN, người Hy Lạp tổ chức Đại hội Ô-lim-pic 4 năm một lần tại đền thờ thần Dớt ở Ô-lim-pi-a."
+            },
+            {
+                id: "q5_11", lesson: 5,
+                question: "Phong trào Văn hóa Phục hưng (thế kỉ XIV – XVII) khởi nguồn đầu tiên ở quốc gia nào?",
+                options: ["I-ta-li-a.", "Anh.", "Pháp.", "Tây Ban Nha."],
+                answer: 0,
+                explain: "I-ta-li-a là quê hương của phong trào Văn hóa Phục hưng nhờ sự phát triển sớm của các thành thị và quan hệ sản xuất tư bản chủ nghĩa."
+            },
+            {
+                id: "q5_12", lesson: 5,
+                question: "Tác phẩm tiểu thuyết nổi tiếng 'Đôn Ki-hô-tê' thời Phục hưng là sáng tác của nhà văn người Tây Ban Nha nào?",
+                options: ["Mi-guen đơ Xéc-van-tét.", "Uy-li-am Sếch-xpia.", "Đan-tê A-li-ghê-ri.", "Giô-van-ni Bô-ca-xi-ô."],
+                answer: 0,
+                explain: "Mi-guen đơ Xéc-van-tét (Tây Ban Nha) là tác giả tiểu thuyết bất hủ Đôn Ki-hô-tê."
+            },
+            {
+                id: "q5_13", lesson: 5,
+                question: "Bức tranh 'Nàng Mô-na Li-sa' và 'Bữa tiệc cuối cùng' là kiệt tác hội họa của danh họa Phục hưng nào?",
+                options: ["Lê-ô-na đơ Vanh-xi.", "Mi-ken-lăng-giơ.", "Ra-pha-en.", "Pê-trác-ca."],
+                answer: 0,
+                explain: "Lê-ô-na đơ Vanh-xi là danh họa toàn tài người I-ta-li-a, tác giả của Nàng Mô-na Li-sa và Bữa tiệc cuối cùng."
+            },
+            {
+                id: "q5_14", lesson: 5,
+                question: "Nhà thiên văn học Ba Lan nào thời Phục hưng đã đưa ra thuyết Nhật tâm, chứng minh Trái Đất quay quanh Mặt Trời?",
+                options: ["Ni-cô-lai Cô-péc-ních.", "Clô-đi-út Ptô-lê-mê.", "Ga-li-lê-ô Ga-li-lê.", "Gioóc-đa-nô Bru-nô."],
+                answer: 0,
+                explain: "Ni-cô-lai Cô-péc-ních đề xuất thuyết Nhật tâm, bác bỏ thuyết Địa tâm của Giáo hội, mở ra cuộc cách mạng trong thiên văn học."
+            },
+            {
+                id: "q5_15", lesson: 5,
+                question: "Nhà khoa học I-ta-li-a nào thời Phục hưng đã chế tạo kính thiên văn để quan sát bầu trời và ủng hộ thuyết Nhật tâm?",
+                options: ["Ga-li-lê-ô Ga-li-lê.", "Ta-lét.", "Ác-si-mét.", "Giêm Oát."],
+                answer: 0,
+                explain: "Ga-li-lê-ô Ga-li-lê chế tạo kính thiên văn quan sát các thiên thể, chứng minh tính đúng đắn của thuyết Nhật tâm."
+            },
+            {
+                id: "q5_16", lesson: 5,
+                question: "Về mặt lịch sử, phong trào Văn hóa Phục hưng có ý nghĩa quan trọng như thế nào?",
+                options: [
+                    "Là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống phong kiến lỗi thời.",
+                    "Khôi phục hoàn toàn chế độ chiếm hữu nô lệ của đế quốc La Mã cổ đại.",
+                    "Củng cố quyền lực tuyệt đối và sự thống trị tinh thần của Giáo hội Cơ Đốc giáo.",
+                    "Xóa bỏ hoàn toàn sự phân hóa giàu nghèo trong xã hội Tây Âu."
+                ],
+                answer: 0,
+                explain: "Văn hóa Phục hưng là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống phong kiến, đề cao con người."
+            },
+
+            // --- BÀI 6: CÁC CUỘC CÁCH MẠNG CÔNG NGHIỆP THỜI KÌ CẬN ĐẠI (16 CÂU) ---
+            {
+                id: "q6_1", lesson: 6,
+                question: "Cuộc Cách mạng công nghiệp lần thứ nhất (nửa sau thế kỉ XVIII – giữa thế kỉ XIX) khởi đầu ở quốc gia nào?",
+                options: ["Nước Anh.", "Nước Mỹ.", "Nước Đức.", "Nước Pháp."],
+                answer: 0,
+                explain: "Nước Anh hội đủ các điều kiện về vốn, nhân công, tài nguyên (than, sắt) và thể chế chính trị tiến bộ nên tiến hành cách mạng công nghiệp đầu tiên."
+            },
+            {
+                id: "q6_2", lesson: 6,
+                question: "Cuộc Cách mạng công nghiệp lần thứ nhất ở nước Anh bắt đầu từ ngành sản xuất nào?",
+                options: ["Ngành công nghiệp dệt.", "Ngành chế tạo ô tô.", "Ngành công nghiệp hóa chất.", "Ngành hàng không vũ trụ."],
+                answer: 0,
+                explain: "Cách mạng công nghiệp ở Anh bắt đầu từ ngành công nghiệp nhẹ, cụ thể là ngành dệt vải bông."
+            },
+            {
+                id: "q6_3", lesson: 6,
+                question: "Phát minh nào năm 1733 của Giôn Cay đã giúp người thợ dệt không phải lao thoi bằng tay và tăng gấp đôi năng suất?",
+                options: ["Thoi bay.", "Máy kéo sợi Gien-ni.", "Máy hơi nước.", "Đầu máy xe lửa."],
+                answer: 0,
+                explain: "Năm 1733, Giôn Cay phát minh ra 'thoi bay', tạo tiền đề thúc đẩy các phát minh máy kéo sợi sau đó."
+            },
+            {
+                id: "q6_4", lesson: 6,
+                question: "Phát minh nào của Giêm Oát năm 1784 được coi là bước ngoặt vĩ đại của Cách mạng công nghiệp lần thứ nhất?",
+                options: ["Máy hơi nước.", "Bóng đèn điện.", "Động cơ đốt trong.", "Điện thoại."],
+                answer: 0,
+                explain: "Máy hơi nước của Giêm Oát (1784) tạo ra nguồn động lực mới khắc phục hạn chế của sức nước, giúp nhà máy xây dựng ở bất cứ đâu."
+            },
+            {
+                id: "q6_5", lesson: 6,
+                question: "Ai là người chế tạo thành công đầu máy xe lửa chạy bằng hơi nước đầu tiên vào năm 1814?",
+                options: ["Xti-phen-xơn.", "Phơn-tơn.", "Giêm Oát.", "Ác-crai-tơ."],
+                answer: 0,
+                explain: "Năm 1814, kĩ sư người Anh Xti-phen-xơn chế tạo thành công đầu máy xe lửa chạy bằng hơi nước."
+            },
+            {
+                id: "q6_6", lesson: 6,
+                question: "Tàu thủy chạy bằng động cơ hơi nước đầu tiên vào năm 1807 là phát minh của ai?",
+                options: ["Rô-bớt Phơn-tơn.", "Xti-phen-xơn.", "Hen-ri Pho.", "Các Ben-xơ."],
+                answer: 0,
+                explain: "Năm 1807, Rô-bớt Phơn-tơn (người Mỹ) chế tạo thành công tàu thủy chạy bằng động cơ hơi nước."
+            },
+            {
+                id: "q6_7", lesson: 6,
+                question: "Đặc trưng nổi bật nhất của Cách mạng công nghiệp lần thứ hai (cuối thế kỉ XIX – đầu thế kỉ XX) là việc phát minh và ứng dụng:",
+                options: ["Điện năng và động cơ đốt trong.", "Máy hơi nước và máy kéo sợi Gien-ni.", "Trí tuệ nhân tạo (AI) và dữ liệu lớn.", "Năng lượng hạt nhân và máy tính điện tử."],
+                answer: 0,
+                explain: "Cách mạng công nghiệp lần thứ hai gắn liền với điện khí hóa (điện năng) và động cơ đốt trong."
+            },
+            {
+                id: "q6_8", lesson: 6,
+                question: "Nhà phát minh nào đã sáng chế ra bóng đèn điện sợi đốt và xây dựng nhà máy phát điện đầu tiên phục vụ đời sống?",
+                options: ["Tô-mát Ê-đi-xơn.", "Mai-cơn Pha-ra-đây.", "Ni-cô-la Tét-xla.", "A-lếch-xan-đơ Gra-ham Ben."],
+                answer: 0,
+                explain: "Tô-mát Ê-đi-xơn phát minh ra bóng đèn điện (1879) và xây dựng hệ thống cung cấp điện năng."
+            },
+            {
+                id: "q6_9", lesson: 6,
+                question: "Ai là người phát minh ra điện thoại vào năm 1876, tạo bước ngoặt trong thông tin liên lạc?",
+                options: ["A-lếch-xan-đơ Gra-ham Ben.", "Xa-mu-en Moóc-xơ.", "G. Mác-cô-ni.", "Giôn Cay."],
+                answer: 0,
+                explain: "Năm 1876, A. G. Ben phát minh ra điện thoại; trước đó Moóc-xơ phát minh ra điện tín."
+            },
+            {
+                id: "q6_10", lesson: 6,
+                question: "Năm 1903, hai anh em người Mỹ nào đã chế tạo thành công chiếc máy bay đầu tiên trên thế giới?",
+                options: ["Anh em nhà Rai (Wilbur và Orville Wright).", "Anh em nhà Lu-mi-e.", "Anh em nhà Grimm.", "Các Ben-xơ và Đai-mlơ."],
+                answer: 0,
+                explain: "Năm 1903, anh em nhà Rai thực hiện chuyến bay đầu tiên bằng máy bay có động cơ, mở ra kỉ nguyên hàng không."
+            },
+            {
+                id: "q6_11", lesson: 6,
+                question: "Nhà tư bản công nghiệp Mỹ nào đã tiên phong áp dụng dây chuyền sản xuất hàng loạt trong chế tạo ô tô?",
+                options: ["Hen-ri Pho.", "Giêm Oát.", "Ác-crai-tơ.", "Ê-đi-xơn."],
+                answer: 0,
+                explain: "Hen-ri Pho áp dụng dây chuyền lắp ráp tự động hóa từng phần để sản xuất hàng loạt ô tô, giảm giá thành sản phẩm."
+            },
+            {
+                id: "q6_12", lesson: 6,
+                question: "Về mặt kinh tế, tác động lớn nhất của hai cuộc cách mạng công nghiệp thời kì cận đại là:",
+                options: [
+                    "Thúc đẩy năng suất lao động tăng vọt, chuyển nền sản xuất từ thủ công sang cơ khí hóa và điện khí hóa.",
+                    "Duy trì phương thức sản xuất phong kiến tự cung tự cấp ở nông thôn.",
+                    "Làm suy giảm giao thương và trao đổi hàng hóa giữa các quốc gia.",
+                    "Xóa bỏ hoàn toàn vai trò của máy móc trong các công xưởng."
+                ],
+                answer: 0,
+                explain: "Cách mạng công nghiệp làm thay đổi căn bản phương thức sản xuất từ thủ công sang cơ khí hóa, điện khí hóa, nâng cao vượt bậc năng suất lao động."
+            },
+            {
+                id: "q6_13", lesson: 6,
+                question: "Về mặt xã hội, các cuộc cách mạng công nghiệp đã dẫn tới sự hình thành hai giai cấp cơ bản nào?",
+                options: [
+                    "Giai cấp tư sản công nghiệp và giai cấp vô sản công nghiệp.",
+                    "Giai cấp địa chủ phong kiến và giai cấp nông dân lĩnh canh.",
+                    "Giai cấp chủ nô và tầng lớp nô lệ.",
+                    "Tầng lớp tăng lữ và tầng lớp quý tộc."
+                ],
+                answer: 0,
+                explain: "Xã hội tư bản hình thành hai giai cấp cơ bản đối kháng nhau là tư sản công nghiệp (nắm tư liệu sản xuất) và vô sản công nghiệp (làm thuê)."
+            },
+            {
+                id: "q6_14", lesson: 6,
+                question: "Điểm khác biệt cơ bản về phạm vi không gian của Cách mạng công nghiệp lần thứ hai so với lần thứ nhất là:",
+                options: [
+                    "Diễn ra đồng thời ở nhiều nước tư bản phát triển như Mỹ, Đức, Pháp, Anh chứ không chỉ khởi đầu ở Anh.",
+                    "Chỉ diễn ra duy nhất tại khu vực châu Á và châu Phi.",
+                    "Bắt đầu từ các nước nông nghiệp lạc hậu ở Đông Âu.",
+                    "Không lan rộng sang khu vực Bắc Mỹ."
+                ],
+                answer: 0,
+                explain: "Nếu CMCN lần 1 khởi đầu từ Anh rồi mới lan ra, thì CMCN lần 2 diễn ra sôi nổi tại nhiều trung tâm công nghiệp như Mỹ, Đức, Pháp, Anh."
+            },
+            {
+                id: "q6_15", lesson: 6,
+                question: "Nội dung nào sau đây phản ánh đúng tác động tiêu cực của các cuộc cách mạng công nghiệp?",
+                options: [
+                    "Gây ô nhiễm môi trường, gia tăng bóc lột lao động và đẩy mạnh xâm lược thuộc địa.",
+                    "Làm cho quá trình đô thị hóa bị đình trệ hoàn toàn.",
+                    "Khiến khoa học kĩ thuật không thể ứng dụng vào thực tiễn.",
+                    "Làm giảm sản lượng lương thực và hàng tiêu dùng toàn cầu."
+                ],
+                answer: 0,
+                explain: "Bên cạnh thành tựu to lớn, CMCN cũng gây ô nhiễm môi trường, bóc lột sức lao động nặng nề và thúc đẩy các nước tư bản xâm chiếm thuộc địa."
+            },
+            {
+                id: "q6_16", lesson: 6,
+                question: "Sự ra đời của máy hơi nước (Giêm Oát) đã khắc phục được nhược điểm lớn nhất nào của các máy móc chạy bằng sức nước trước đó?",
+                options: [
+                    "Các nhà máy không còn bị lệ thuộc vào vị trí ven sông suối và thời tiết mùa khô.",
+                    "Giảm hoàn toàn chi phí nguyên liệu than đá khi vận hành.",
+                    "Không cần con người điều khiển hay bảo dưỡng máy móc.",
+                    "Biến điện năng thành cơ năng với hiệu suất tuyệt đối."
+                ],
+                answer: 0,
+                explain: "Trước khi có máy hơi nước, nhà máy phải đặt cạnh sông suối để tận dụng sức nước chảy; máy hơi nước giúp xây dựng nhà máy ở mọi nơi."
+            }
+        ];
+
+        const LESSON_LABELS = {
+            4: "Bài 4: Văn minh Phương Đông",
+            5: "Bài 5: Văn minh Phương Tây",
+            6: "Bài 6: Cách mạng Công nghiệp"
+        };
+
+        // ==================== 4. TRẠNG THÁI ỨNG DỤNG & LOCAL STORAGE ====================
+        const LS_KEY = "lichsu10_kntt_b456_state_v1";
+        let appState = {
+            theme: "light",
+            sound: true,
+            streak: 0,
+            masteredFC: [],      // array of flashcard ids
+            quizAnswers: {},     // { [qId]: { selected: number, isCorrect: bool } }
+            wrongQuizIds: []     // array of qIds
+        };
+
+        // Runtime vars
+        let currentSummaryTab = 4;
+        let highlightKeywords = true;
+
+        let filteredFC = [...FLASHCARDS_DATA];
+        let currentFCIdx = 0;
+        let isCardFlipped = false;
+        let currentFCMode = "flip"; // "flip" | "fill"
+
+        let filteredQuiz = [...QUIZ_DATA];
+        let currentQuizIdx = 0;
+        let currentOptionOrder = [0, 1, 2, 3];
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (raw) {
+                    appState = { ...appState, ...JSON.parse(raw) };
+                }
+            } catch (e) {
+                console.warn("Storage load error", e);
+            }
+            applyTheme();
+            updateSoundButton();
+            updateHeaderStats();
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(LS_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn("Storage save error", e);
+            }
+            updateHeaderStats();
+        }
+
+        // ==================== 5. ÂM THANH PHẢN HỒI (WEB AUDIO API) ====================
+        let audioCtx = null;
+        function playTone(type) {
+            if (!appState.sound) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === "suspended") audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === "correct") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } else if (type === "wrong") {
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === "flip") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            appState.sound = !appState.sound;
+            updateSoundButton();
+            saveAppState();
+            showToast(appState.sound ? "🔊 Đã bật âm thanh" : "🔇 Đã tắt âm thanh");
+        }
+
+        function updateSoundButton() {
+            document.getElementById("icon-sound").textContent = appState.sound ? "🔊" : "🔇";
+        }
+
+        // ==================== 6. GIAO DIỆN & ĐIỀU HƯỚNG CHÍNH ====================
+        function toggleTheme() {
+            appState.theme = appState.theme === "light" ? "dark" : "light";
+            applyTheme();
+            saveAppState();
+        }
+
+        function applyTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById("icon-theme");
+            if (appState.theme === "dark") {
+                html.classList.add("dark");
+                icon.textContent = "☀️";
+            } else {
+                html.classList.remove("dark");
+                icon.textContent = "🌙";
+            }
+        }
+
+        function switchMainTab(tab) {
+            const tabs = ["summary", "flashcards", "quiz", "wrongbook", "stats"];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === tab) {
+                    sec.classList.remove("hidden");
+                    btn.className = "main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-amber-600 text-white shadow-xs";
+                } else {
+                    sec.classList.add("hidden");
+                    btn.className = "main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800";
+                }
+            });
+
+            if (tab === "wrongbook") renderWrongBook();
+            if (tab === "stats") renderStatsPage();
+        }
+
+        function updateHeaderStats() {
+            const totalUnits = FLASHCARDS_DATA.length + QUIZ_DATA.length;
+            const masteredCount = appState.masteredFC.length;
+            const correctQuizCount = Object.values(appState.quizAnswers).filter(a => a.isCorrect).length;
+            const pct = Math.round(((masteredCount + correctQuizCount) / totalUnits) * 100);
+
+            document.getElementById("global-progress-bar").style.width = `${pct}%`;
+            document.getElementById("global-progress-text").textContent = `${pct}%`;
+            document.getElementById("streak-badge").textContent = appState.streak;
+            document.getElementById("wrong-count-pill").textContent = appState.wrongQuizIds.length;
+        }
+
+        // ==================== 7. RENDER TÓM TẮT KIẾN THỨC & BẢNG SO SÁNH ====================
+        function selectLessonSummary(lessonNum) {
+            currentSummaryTab = lessonNum;
+            [4, 5, 6, 0].forEach(n => {
+                const btn = document.getElementById(`btn-lesson-${n}`);
+                if (n === lessonNum) {
+                    btn.className = "lesson-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white transition shadow-xs";
+                } else {
+                    btn.className = "lesson-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-stone-200 transition";
+                }
+            });
+            renderSummaryContent();
+        }
+
+        function toggleKeywordsOnly() {
+            highlightKeywords = !highlightKeywords;
+            const btn = document.getElementById("btn-keyword-mode");
+            btn.textContent = highlightKeywords ? "✨ Đang tô đậm từ khóa" : "✨ Tô đậm từ khóa thi";
+            renderSummaryContent();
+        }
+
+        function renderSummaryContent() {
+            const area = document.getElementById("summary-content-area");
+
+            if (currentSummaryTab === 0) {
+                // Quick comparison table
+                area.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs space-y-5 fade-in">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Bảng So Sánh Nhanh Phục Vụ Ôn Thi</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Đối chiếu các điểm cốt lõi dễ nhầm lẫn giữa Bài 4, Bài 5 và Bài 6.</p>
+                        </div>
+
+                        <!-- Table 1: Phương Đông vs Phương Tây -->
+                        <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-slate-700">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border-b border-stone-200 dark:border-slate-700">
+                                        <th class="p-3 font-extrabold w-1/5">Tiêu chí</th>
+                                        <th class="p-3 font-extrabold w-2/5">Văn minh Phương Đông (Bài 4)</th>
+                                        <th class="p-3 font-extrabold w-2/5">Văn minh Phương Tây (Bài 5)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 dark:divide-slate-800">
+                                    <tr>
+                                        <td class="p-3 font-bold">Cơ sở tự nhiên</td>
+                                        <td class="p-3">Lưu vực các <strong>dòng sông lớn</strong> (Nin, Hoàng Hà, Ấn - Hằng).</td>
+                                        <td class="p-3">Các <strong>bán đảo Nam Âu ven Địa Trung Hải</strong> (nhiều cảng biển, ít đồng bằng).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">Chữ viết</td>
+                                        <td class="p-3">Chữ tượng hình (Ai Cập), chữ giáp cốt (Trung Hoa), chữ Phạn (Ấn Độ).</td>
+                                        <td class="p-3">Hệ chữ cái ghi âm <strong>24 chữ cái Hy Lạp</strong> → <strong>Chữ La-tinh</strong> (đơn giản, phổ biến).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">Lịch pháp & Toán</td>
+                                        <td class="p-3">Dương lịch Ai Cập (365 ngày), số Pi ≈ 3,16; <strong>chữ số 0</strong> (Ấn Độ).</td>
+                                        <td class="p-3">Lịch La Mã (365 ngày + 1/4 ngày); định lí Ta-lét, Pi-ta-go, Ơ-ơ-clít, Ác-si-mét.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">Tư tưởng - Tôn giáo</td>
+                                        <td class="p-3">Phật giáo, Hin-đu giáo (Ấn Độ); Nho gia, Đạo gia, Pháp gia (Trung Hoa).</td>
+                                        <td class="p-3">Triết học duy vật & duy tâm; <strong>Cơ Đốc giáo</strong>; Phong trào <strong>Phục hưng</strong> đề cao con người.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Table 2: CMCN 1 vs CMCN 2 -->
+                        <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-slate-700">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 border-b border-stone-200 dark:border-slate-700">
+                                        <th class="p-3 font-extrabold w-1/5">Tiêu chí</th>
+                                        <th class="p-3 font-extrabold w-2/5">CMCN lần thứ nhất (Bài 6)</th>
+                                        <th class="p-3 font-extrabold w-2/5">CMCN lần thứ hai (Bài 6)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 dark:divide-slate-800">
+                                    <tr>
+                                        <td class="p-3 font-bold">Thời gian & Phạm vi</td>
+                                        <td class="p-3">Nửa sau TK XVIII – giữa TK XIX. Khởi đầu ở <strong>Anh</strong> (ngành dệt).</td>
+                                        <td class="p-3">Cuối TK XIX – đầu TK XX. Diễn ra ở <strong>Mỹ, Đức, Pháp, Anh</strong>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">Năng lượng đặc trưng</td>
+                                        <td class="p-3">Sức nước và <strong>Động cơ hơi nước (Giêm Oát, 1784)</strong>.</td>
+                                        <td class="p-3"><strong>Điện năng</strong> (Pha-ra-đây, Ê-đi-xơn, Tét-xla) và <strong>Động cơ đốt trong</strong> (dầu mỏ).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">Giao thông & Liên lạc</td>
+                                        <td class="p-3">Đầu máy xe lửa (Xti-phen-xơn 1814), tàu thủy hơi nước (Phơn-tơn 1807).</td>
+                                        <td class="p-3">Ô tô (Ben-xơ), <strong>máy bay (anh em nhà Rai 1903)</strong>, điện tín, điện thoại (Ben), dây chuyền Hen-ri Pho.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const data = SUMMARY_DATA[currentSummaryTab];
+            const colorMap = {
+                amber: "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+                rose: "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300 border-rose-200 dark:border-rose-800",
+                emerald: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+                indigo: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800",
+                violet: "bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300 border-violet-200 dark:border-violet-800",
+                sky: "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 border-sky-200 dark:border-sky-800",
+                teal: "bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300 border-teal-200 dark:border-teal-800",
+                orange: "bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300 border-orange-200 dark:border-orange-800"
+            };
+
+            let html = `
+                <div class="bg-gradient-to-r from-amber-600 to-orange-700 text-white p-5 sm:p-6 rounded-2xl shadow-sm fade-in">
+                    <h2 class="text-lg sm:text-2xl font-extrabold">${data.title}</h2>
+                    <p class="text-xs sm:text-sm text-amber-100 mt-1">${data.subtitle}</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 fade-in">
+            `;
+
+            data.cards.forEach((card, i) => {
+                const spanFull = (data.cards.length === 3 && i === 2) ? "lg:col-span-2" : "";
+                html += `
+                    <div class="${spanFull} bg-white dark:bg-slate-900 p-5 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs space-y-3.5">
+                        <span class="inline-block px-3 py-1 rounded-xl text-xs font-extrabold border ${colorMap[card.color]}">
+                            ${card.badge}
+                        </span>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            ${card.items.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-600 font-bold mt-0.5">•</span>
+                                    <div>
+                                        <strong class="text-slate-900 dark:text-white">${item.label}:</strong>
+                                        <span>${formatKeywords(item.text)}</span>
+                                    </div>
+                                </li>
+                            `).join("")}
+                        </ul>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            area.innerHTML = html;
+        }
+
+        function formatKeywords(htmlStr) {
+            if (highlightKeywords) {
+                return htmlStr.replace(/<mark class='kw'>(.*?)<\/mark>/g,
+                    `<span class="px-1.5 py-0.5 rounded bg-amber-100/90 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-bold">$1</span>`);
+            }
+            return htmlStr.replace(/<mark class='kw'>(.*?)<\/mark>/g, `<strong class="font-semibold">$1</strong>`);
+        }
+
+        // ==================== 8. FLASHCARDS & ĐIỀN TỪ KHÓA ====================
+        function filterFlashcards() {
+            const val = document.getElementById("fc-lesson-filter").value;
+            filteredFC = val === "all"
+                ? [...FLASHCARDS_DATA]
+                : FLASHCARDS_DATA.filter(item => item.lesson === Number(val));
+            currentFCIdx = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            filteredFC = shuffleList(filteredFC);
+            currentFCIdx = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+            showToast("🔀 Đã tráo ngẫu nhiên bộ thẻ!");
+        }
+
+        function setFCMode(mode) {
+            currentFCMode = mode;
+            const flipBtn = document.getElementById("fc-mode-flip");
+            const fillBtn = document.getElementById("fc-mode-fill");
+            const flipBox = document.getElementById("fc-flip-container");
+            const fillBox = document.getElementById("fc-fill-container");
+
+            if (mode === "flip") {
+                flipBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs";
+                fillBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300";
+                flipBox.classList.remove("hidden");
+                fillBox.classList.add("hidden");
+            } else {
+                fillBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs";
+                flipBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300";
+                fillBox.classList.remove("hidden");
+                flipBox.classList.add("hidden");
+            }
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (filteredFC.length === 0) return;
+            const card = filteredFC[currentFCIdx];
+            document.getElementById("fc-progress-label").textContent = `Thẻ ${currentFCIdx + 1} / ${filteredFC.length}`;
+
+            // Flip Card UI
+            const inner = document.getElementById("fc-card-inner");
+            if (isCardFlipped) inner.classList.add("rotate-y-180");
+            else inner.classList.remove("rotate-y-180");
+
+            document.getElementById("fc-front-tag").textContent = LESSON_LABELS[card.lesson];
+            document.getElementById("fc-front-text").textContent = card.q;
+            document.getElementById("fc-back-text").textContent = card.a;
+            document.getElementById("fc-keyword-pill").textContent = `Từ khóa: ${card.kw}`;
+
+            const masteredBadge = document.getElementById("fc-mastered-badge");
+            if (appState.masteredFC.includes(card.id)) masteredBadge.classList.remove("hidden");
+            else masteredBadge.classList.add("hidden");
+
+            // Fill-in UI
+            document.getElementById("fill-lesson-badge").textContent = LESSON_LABELS[card.lesson];
+            document.getElementById("fill-question-text").textContent = card.q;
+            document.getElementById("fill-user-input").value = "";
+            document.getElementById("fill-hint-box").classList.add("hidden");
+            document.getElementById("fill-feedback").classList.add("hidden");
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            playTone("flip");
+            const inner = document.getElementById("fc-card-inner");
+            if (isCardFlipped) inner.classList.add("rotate-y-180");
+            else inner.classList.remove("rotate-y-180");
+        }
+
+        function markFlashcardMastered(mastered) {
+            const card = filteredFC[currentFCIdx];
+            if (mastered) {
+                if (!appState.masteredFC.includes(card.id)) {
+                    appState.masteredFC.push(card.id);
+                }
+                playTone("correct");
+                showToast("✅ Đã đánh dấu thuộc thẻ này!");
+            } else {
+                appState.masteredFC = appState.masteredFC.filter(id => id !== card.id);
+                showToast("🔁 Đã chuyển vào danh sách cần ôn lại");
+            }
+            saveAppState();
+            nextFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentFCIdx = (currentFCIdx - 1 + filteredFC.length) % filteredFC.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            currentFCIdx = (currentFCIdx + 1) % filteredFC.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function toggleFillHint() {
+            const card = filteredFC[currentFCIdx];
+            const box = document.getElementById("fill-hint-box");
+            const masked = card.kw.split(" ").map(w => w[0] + "_".repeat(Math.max(1, w.length - 1))).join(" ");
+            box.textContent = `Gợi ý từ khóa: ${masked} (${card.kw.length} kí tự)`;
+            box.classList.toggle("hidden");
+        }
+
+        function checkFillAnswer() {
+            const card = filteredFC[currentFCIdx];
+            const input = document.getElementById("fill-user-input").value.trim().toLowerCase();
+            const target = card.kw.toLowerCase();
+            const fb = document.getElementById("fill-feedback");
+
+            if (!input) {
+                showToast("Hãy nhập câu trả lời trước khi kiểm tra!");
+                return;
+            }
+
+            // Flexible keyword matching
+            const isMatch = target.includes(input) && input.length >= Math.min(3, target.length) || input.includes(target);
+            fb.classList.remove("hidden");
+
+            if (isMatch) {
+                playTone("correct");
+                fb.className = "p-4 rounded-xl text-sm space-y-1 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200";
+                fb.innerHTML = `<p class="font-bold">🎉 Chính xác! Từ khóa: ${card.kw}</p><p class="text-xs opacity-90">${card.a}</p>`;
+                if (!appState.masteredFC.includes(card.id)) {
+                    appState.masteredFC.push(card.id);
+                    saveAppState();
+                }
+            } else {
+                playTone("wrong");
+                fb.className = "p-4 rounded-xl text-sm space-y-1 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200";
+                fb.innerHTML = `<p class="font-bold">💡 Đáp án chuẩn: ${card.kw}</p><p class="text-xs opacity-90">${card.a}</p>`;
+            }
+        }
+
+        // ==================== 9. TRẮC NGHIỆM CHUYÊN SÂU (48 CÂU) ====================
+        function applyQuizFilters() {
+            const lesson = document.getElementById("quiz-lesson-filter").value;
+            const shuffleQ = document.getElementById("chk-shuffle-q").checked;
+
+            let list = lesson === "all"
+                ? [...QUIZ_DATA]
+                : QUIZ_DATA.filter(q => q.lesson === Number(lesson));
+
+            if (shuffleQ) list = shuffleList(list);
+
+            filteredQuiz = list;
+            currentQuizIdx = 0;
+            renderQuizNav();
+            renderQuizQuestion();
+        }
+
+        function renderQuizNav() {
+            const grid = document.getElementById("quiz-nav-grid");
+            grid.innerHTML = "";
+
+            filteredQuiz.forEach((q, idx) => {
+                const ans = appState.quizAnswers[q.id];
+                const isCurrent = idx === currentQuizIdx;
+
+                let cls = "h-9 rounded-lg text-xs font-bold flex items-center justify-center border transition ";
+                if (isCurrent) cls += "ring-2 ring-amber-500 ring-offset-1 dark:ring-offset-slate-900 ";
+
+                if (ans) {
+                    cls += ans.isCorrect
+                        ? "bg-emerald-500 text-white border-emerald-600"
+                        : "bg-rose-500 text-white border-rose-600";
+                } else {
+                    cls += "bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-stone-200 dark:border-slate-700 hover:bg-stone-200";
+                }
+
+                const btn = document.createElement("button");
+                btn.className = cls;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    currentQuizIdx = idx;
+                    renderQuizNav();
+                    renderQuizQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderQuizQuestion() {
+            const card = document.getElementById("quiz-card");
+            const counter = document.getElementById("quiz-counter");
+            if (filteredQuiz.length === 0) return;
+
+            const q = filteredQuiz[currentQuizIdx];
+            counter.textContent = `Câu ${currentQuizIdx + 1} / ${filteredQuiz.length}`;
+            const saved = appState.quizAnswers[q.id];
+
+            const shuffleOpt = document.getElementById("chk-shuffle-opt").checked;
+            let order = [0, 1, 2, 3];
+            if (shuffleOpt && !saved) {
+                order = shuffleList(order);
+            }
+            currentOptionOrder = order;
+
+            const letters = ["A", "B", "C", "D"];
+            let html = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100 dark:border-slate-800">
+                    <span class="px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                        ${LESSON_LABELS[q.lesson]} • Câu ${currentQuizIdx + 1}
+                    </span>
+                    ${saved ? `<button onclick="retryQuizQuestion('${q.id}')" class="text-xs font-bold text-slate-500 hover:text-amber-600">↺ Làm lại câu này</button>` : ""}
+                </div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-5">${q.question}</h2>
+                <div class="space-y-2.5">
+            `;
+
+            order.forEach((origIdx, dispIdx) => {
+                let btnCls = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 text-sm sm:text-base ";
+                let badgeCls = "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ";
+
+                if (!saved) {
+                    btnCls += "border-stone-200 dark:border-slate-700 hover:border-amber-500 hover:bg-amber-50/40 dark:hover:bg-amber-950/30 cursor-pointer";
+                    badgeCls += "bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+                } else {
+                    if (origIdx === q.answer) {
+                        btnCls += "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold";
+                        badgeCls += "bg-emerald-500 text-white";
+                    } else if (origIdx === saved.selected) {
+                        btnCls += "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200";
+                        badgeCls += "bg-rose-500 text-white";
+                    } else {
+                        btnCls += "border-stone-200/60 dark:border-slate-800 opacity-55";
+                        badgeCls += "bg-stone-100 dark:bg-slate-800 text-slate-500";
+                    }
+                }
+
+                html += `
+                    <button onclick="answerQuizMCQ(${origIdx})" ${saved ? "disabled" : ""} class="${btnCls}">
+                        <span class="${badgeCls}">${letters[dispIdx]}</span>
+                        <span class="flex-1 leading-relaxed">${q.options[origIdx]}</span>
+                        ${saved && origIdx === q.answer ? '<span class="text-emerald-600 font-extrabold text-lg">✓</span>' : ''}
+                        ${saved && origIdx === saved.selected && origIdx !== q.answer ? '<span class="text-rose-600 font-extrabold text-lg">✕</span>' : ''}
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (saved) {
+                html += `
+                    <div class="mt-5 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm space-y-1 fade-in">
+                        <p class="font-bold text-emerald-800 dark:text-emerald-300">💡 Giải thích chi tiết:</p>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${q.explain}</p>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = html;
+        }
+
+        function answerQuizMCQ(origIdx) {
+            const q = filteredQuiz[currentQuizIdx];
+            if (!q || appState.quizAnswers[q.id]) return;
+
+            const isCorrect = origIdx === q.answer;
+            appState.quizAnswers[q.id] = { selected: origIdx, isCorrect };
+
+            if (isCorrect) {
+                appState.streak += 1;
+                playTone("correct");
+                appState.wrongQuizIds = appState.wrongQuizIds.filter(id => id !== q.id);
+                if (appState.streak > 0 && appState.streak % 10 === 0 && typeof confetti === "function") {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+                }
+            } else {
+                appState.streak = 0;
+                playTone("wrong");
+                if (!appState.wrongQuizIds.includes(q.id)) {
+                    appState.wrongQuizIds.push(q.id);
+                }
+            }
+
+            saveAppState();
+            renderQuizNav();
+            renderQuizQuestion();
+        }
+
+        function retryQuizQuestion(qId) {
+            delete appState.quizAnswers[qId];
+            saveAppState();
+            renderQuizNav();
+            renderQuizQuestion();
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuizIdx > 0) {
+                currentQuizIdx--;
+                renderQuizNav();
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < filteredQuiz.length - 1) {
+                currentQuizIdx++;
+                renderQuizNav();
+                renderQuizQuestion();
+            }
+        }
+
+        function resetQuizSubset() {
+            openAppModal(
+                "Làm lại bộ câu hỏi hiện tại?",
+                "Kết quả của các câu trong bộ lọc hiện tại sẽ được xóa để bạn luyện lại từ đầu.",
+                () => {
+                    filteredQuiz.forEach(q => delete appState.quizAnswers[q.id]);
+                    saveAppState();
+                    renderQuizNav();
+                    renderQuizQuestion();
+                    showToast("Đã đặt lại bộ câu hỏi!");
+                }
+            );
+        }
+
+        // ==================== 10. SỔ TAY CÂU SAI & THỐNG KÊ ====================
+        function renderWrongBook() {
+            const container = document.getElementById("wrongbook-list");
+            const wrongItems = QUIZ_DATA.filter(q => appState.wrongQuizIds.includes(q.id));
+
+            if (wrongItems.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 p-10 rounded-2xl border border-stone-200 dark:border-slate-800 text-center space-y-2">
+                        <div class="text-4xl">🌟</div>
+                        <h3 class="font-extrabold text-base">Sổ tay câu sai hiện đang trống!</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Bạn chưa làm sai câu nào hoặc đã ôn thuộc hết các câu sai trước đó.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const letters = ["A", "B", "C", "D"];
+            container.innerHTML = wrongItems.map(q => `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold">
+                            ${LESSON_LABELS[q.lesson]}
+                        </span>
+                        <button onclick="removeWrongItem('${q.id}')" class="text-xs font-bold text-emerald-600 hover:underline">
+                            ✓ Đã hiểu rõ (Xóa khỏi sổ)
+                        </button>
+                    </div>
+                    <p class="font-bold text-sm sm:text-base">${q.question}</p>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm space-y-1">
+                        <p class="font-bold text-emerald-700 dark:text-emerald-300">✓ Đáp án đúng: ${letters[q.answer]}. ${q.options[q.answer]}</p>
+                        <p class="text-slate-600 dark:text-slate-300">${q.explain}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function removeWrongItem(qId) {
+            appState.wrongQuizIds = appState.wrongQuizIds.filter(id => id !== qId);
+            saveAppState();
+            renderWrongBook();
+            showToast("Đã xóa câu hỏi khỏi Sổ tay câu sai!");
+        }
+
+        function clearWrongBook() {
+            if (appState.wrongQuizIds.length === 0) return;
+            openAppModal(
+                "Xóa toàn bộ Sổ tay câu sai?",
+                "Danh sách các câu từng làm sai sẽ được dọn sạch.",
+                () => {
+                    appState.wrongQuizIds = [];
+                    saveAppState();
+                    renderWrongBook();
+                    showToast("Đã dọn sạch Sổ tay câu sai!");
+                }
+            );
+        }
+
+        function renderStatsPage() {
+            const grid = document.getElementById("stats-cards-grid");
+            const lessons = [4, 5, 6];
+
+            grid.innerHTML = lessons.map(num => {
+                const lessonQs = QUIZ_DATA.filter(q => q.lesson === num);
+                const lessonFCs = FLASHCARDS_DATA.filter(f => f.lesson === num);
+
+                const attempted = lessonQs.filter(q => appState.quizAnswers[q.id]).length;
+                const correct = lessonQs.filter(q => appState.quizAnswers[q.id]?.isCorrect).length;
+                const mastered = lessonFCs.filter(f => appState.masteredFC.includes(f.id)).length;
+
+                const quizPct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+                const fcPct = Math.round((mastered / lessonFCs.length) * 100);
+
+                return `
+                    <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700 space-y-4">
+                        <h3 class="font-extrabold text-base text-amber-700 dark:text-amber-400">${LESSON_LABELS[num]}</h3>
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Thẻ ghi nhớ đã thuộc:</span>
+                                <strong>${mastered} / ${lessonFCs.length} (${fcPct}%)</strong>
+                            </div>
+                            <div class="w-full h-2 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-amber-500" style="width: ${fcPct}%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Trắc nghiệm đúng:</span>
+                                <strong>${correct} / ${attempted} câu (${quizPct}%)</strong>
+                            </div>
+                            <div class="w-full h-2 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500" style="width: ${quizPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function resetAllProgress() {
+            openAppModal(
+                "Đặt lại toàn bộ dữ liệu học tập?",
+                "Toàn bộ tiến độ lật thẻ, kết quả trắc nghiệm, chuỗi Streak và Sổ tay câu sai sẽ được xóa về 0.",
+                () => {
+                    appState.streak = 0;
+                    appState.masteredFC = [];
+                    appState.quizAnswers = {};
+                    appState.wrongQuizIds = [];
+                    saveAppState();
+                    renderStatsPage();
+                    renderFlashcard();
+                    renderQuizNav();
+                    renderQuizQuestion();
+                    showToast("Đã đặt lại toàn bộ tiến độ!");
+                }
+            );
+        }
+
+        // ==================== 11. TIỆN ÍCH CHUNG & PHÍM TẮT ====================
+        function shuffleList(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            box.textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(window._tTimer);
+            window._tTimer = setTimeout(() => box.classList.add("hidden"), 2400);
+        }
+
+        let modalOnOk = null;
+        function openAppModal(title, body, onOk) {
+            document.getElementById("modal-heading").textContent = title;
+            document.getElementById("modal-body").textContent = body;
+            modalOnOk = onOk;
+            const m = document.getElementById("app-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeAppModal() {
+            const m = document.getElementById("app-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+            modalOnOk = null;
+        }
+
+        document.getElementById("modal-ok-btn").addEventListener("click", () => {
+            if (modalOnOk) modalOnOk();
+            closeAppModal();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", (e) => {
+            if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+            const fcVisible = !document.getElementById("section-flashcards").classList.contains("hidden");
+            const quizVisible = !document.getElementById("section-quiz").classList.contains("hidden");
+
+            if (fcVisible && currentFCMode === "flip") {
+                if (e.code === "Space") { e.preventDefault(); flipCard(); }
+                else if (e.key === "ArrowRight") nextFlashcard();
+                else if (e.key === "ArrowLeft") prevFlashcard();
+            } else if (quizVisible) {
+                const map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+                const k = e.key.toLowerCase();
+                if (e.key === "ArrowRight") nextQuizQuestion();
+                else if (e.key === "ArrowLeft") prevQuizQuestion();
+                else if (k in map && currentOptionOrder[map[k]] !== undefined) {
+                    answerQuizMCQ(currentOptionOrder[map[k]]);
+                }
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadAppState();
+            renderSummaryContent();
+            renderFlashcard();
+            applyQuizFilters();
+        });
+    </script>
+</body>
+</html>
